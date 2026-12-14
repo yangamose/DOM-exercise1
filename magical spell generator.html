@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magical Spell Generator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        text-align: center;
+      }
+
+      #spellArea {
+        margin: 20px 0;
+        padding: 30px;
+        min-height: 60px;
+        border: 2px dashed #6a0dad;
+        border-radius: 10px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f9f9f9;
+        transition: background-color 0.3s ease;
+      }
+
+      ul {
+        list-style-position: inside;
+        padding: 0;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 1rem;
+        margin: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Welcome to the Magical Spell Generator!</h1>
+    <div id="spellArea">Your spell will appear here...</div>
+
+    <button id="generateButton">Generate Spell</button>
+    <button id="resetButton">Reset</button>
+
+    <h3>Available Ingredients:</h3>
+    <ul id="ingredientsList">
+      <li>Dragon Scale</li>
+      <li>Phoenix Feather</li>
+      <li>Unicorn Horn</li>
+    </ul>
+
+    <script>
+      const spellArea = document.getElementById("spellArea");
+      const generateButton = document.getElementById("generateButton");
+      const resetButton = document.getElementById("resetButton");
+      const ingredientsList = document.getElementById("ingredientsList");
+
+      let countdownInterval;
+
+      function getRandomColor() {
+        const letters = "0123456789ABCDEF";
+        let color = "#";
+        for (let i = 0; i < 6; i++) {
+          color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+      }
+
+      generateButton.addEventListener("click", function () {
+        clearInterval(countdownInterval);
+        generateButton.disabled = true;
+
+        let count = 3;
+        spellArea.textContent = count;
+
+        countdownInterval = setInterval(function () {
+          count--;
+
+          if (count > 0) {
+            spellArea.textContent = count;
+          } else {
+            clearInterval(countdownInterval);
+
+            const ingredients = ingredientsList.getElementsByTagName("li");
+            const randomIndex = Math.floor(Math.random() * ingredients.length);
+            const chosenIngredient = ingredients[randomIndex].textContent;
+
+            spellArea.textContent = `✨ Spell cast using: ${chosenIngredient}! ✨`;
+            spellArea.style.backgroundColor = getRandomColor();
+
+            generateButton.disabled = false;
+          }
+        }, 1000);
+      });
+
+      resetButton.addEventListener("click", function () {
+        clearInterval(countdownInterval);
+        generateButton.disabled = false;
+        spellArea.textContent = "Your spell will appear here...";
+        spellArea.style.backgroundColor = "#f9f9f9";
+      });
+    </script>
+  </body>
+</html>
